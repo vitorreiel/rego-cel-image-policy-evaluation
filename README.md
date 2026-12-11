@@ -1,13 +1,13 @@
 # Compatibilidade entre políticas Rego e CEL para validar imagens Kubernetes
 
-Este artefato acompanha a avaliação de políticas de validação de imagens sob um contrato comum. Ele preserva resultados agregados e acrescenta os scripts, entradas, protocolos e saídas necessários para reanalisar e repetir a avaliação Rego/CEL em ambiente local. A análise não representa teste de admissão em cluster.
+Este artefato acompanha a avaliação de políticas de validação de imagens sob um contrato comum. Ele preserva resultados agregados e acrescenta os scripts, entradas e protocolos necessários para repetir a avaliação Rego/CEL em ambiente local. A análise não representa teste de admissão em cluster.
 
 ## Estrutura
 
 - `decisoes-agregadas.json`: contagens por contexto.
 - `adaptacao-e-transferencia.json`: avaliação de adaptação e objetos adicionais.
 - `reserva-e-contraste-focal.json`: reserva histórica e contraste entre revisões.
-- [`artifacts/rego-cel-compatibility.zip`](artifacts/rego-cel-compatibility.zip): protocolos, políticas, fixtures, executores, saídas e analisadores da avaliação Rego/CEL.
+- [`experimentos/compatibilidade-rego-cel/README.md`](experimentos/compatibilidade-rego-cel/README.md): diretório com protocolos, políticas, fixtures, executores e analisadores da avaliação Rego/CEL.
 - `SHA256SUMS`: hashes dos resultados agregados e do pacote.
 
 ## Selos considerados
@@ -24,7 +24,7 @@ Os scripts avaliam políticas em fixtures locais e gravam em diretórios novos. 
 
 ## Instalação
 
-Baixe e extraia `artifacts/rego-cel-compatibility.zip`. Dentro da pasta extraída, confira os hashes e siga o README interno. Para conferir também os arquivos agregados na raiz:
+Confira os hashes em [`experimentos/compatibilidade-rego-cel/SHA256SUMS`](experimentos/compatibilidade-rego-cel/SHA256SUMS) e siga o README do diretório [`experimentos/compatibilidade-rego-cel/README.md`](experimentos/compatibilidade-rego-cel/README.md). Os arquivos ficam disponíveis diretamente no repositório. Para conferir também os arquivos agregados na raiz:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
@@ -34,14 +34,13 @@ No Linux, `sha256sum -c SHA256SUMS` substitui `shasum`.
 
 ## Teste mínimo
 
-Na pasta `rego-cel-compatibility/` extraída, reanalise as execuções arquivadas:
+Na pasta `experimentos/compatibilidade-rego-cel/`, confira a sintaxe dos executores:
 
 ```sh
-python3 analisar.py /tmp/p40-portabilidade.json
-python3 analisar_reparo.py /tmp/p40-reparo.json
+python3 -m py_compile executar.py executar_reparo.py analisar.py analisar_reparo.py
 ```
 
-Os comandos não chamam OPA, Gator ou Kyverno. Os valores esperados e denominadores estão no README interno.
+Esse comando verifica a sintaxe sem executar as ferramentas. As instruções para executar e analisar novas campanhas estão no README do diretório.
 
 ## Experimentos
 

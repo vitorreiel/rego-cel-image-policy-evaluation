@@ -1,0 +1,77 @@
+[
+  {
+    "id": "q0",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "registry.example/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "q0",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q1",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "registry.example/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "q1",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q2",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "",
+    "position": "containers",
+    "image": "registry.example/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "q2",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/app"
+          }
+        ]
+      }
+    }
+  }
+]

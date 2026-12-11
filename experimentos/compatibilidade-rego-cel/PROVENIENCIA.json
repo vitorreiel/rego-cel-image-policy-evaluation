@@ -1,0 +1,19 @@
+{
+  "gator": {
+    "release": "v3.23.1",
+    "url": "https://github.com/open-policy-agent/gatekeeper/releases/download/v3.23.1/gator-v3.23.1-darwin-arm64.tar.gz",
+    "asset_sha256": "dc96df4a0bad0427b36d2b10473801528ca5bdb00f2addb34d17bb7d706ed99b",
+    "binary_sha256": "1c1c2b6d77ca3ebb294d2352bd0a648c636673f40bbb60dd17195e1814e4e83a"
+  },
+  "kyverno": {
+    "release": "v1.19.1",
+    "url": "https://github.com/kyverno/kyverno/releases/download/v1.19.1/kyverno-cli_v1.19.1_darwin_arm64.tar.gz",
+    "asset_sha256": "2cf5febbedaafca5d3c7819925a49f9723bf4c3337a1327b6f72970480af385a",
+    "binary_sha256": "44477b1176c9aac308794c3638fe5f82dfd1ceab28b7d8faa96651c81a0d0504"
+  },
+  "go": {
+    "version": "go1.27.2",
+    "archive_sha256": "76812b213b1b2302c978d28fa52fa92d541704b9e7d9d5db8002c50e4018c4c5",
+    "parser_binary_sha256": "6e07816bf9e7b3f5f6344c4ce9ca119341bd941edbe3628f1275ffdd4bb222eb"
+  }
+}

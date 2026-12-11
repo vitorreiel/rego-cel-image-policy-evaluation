@@ -1,0 +1,2786 @@
+[
+  {
+    "id": "c000",
+    "prefix": "",
+    "path": "app",
+    "tag": "",
+    "position": "containers",
+    "image": "app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c000",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c001",
+    "prefix": "",
+    "path": "app",
+    "tag": "",
+    "position": "initContainers",
+    "image": "app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c001",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c002",
+    "prefix": "",
+    "path": "app",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "image": "app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c002",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c003",
+    "prefix": "",
+    "path": "app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c003",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c004",
+    "prefix": "",
+    "path": "app",
+    "tag": "stable",
+    "position": "initContainers",
+    "image": "app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c004",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c005",
+    "prefix": "",
+    "path": "app",
+    "tag": "stable",
+    "position": "ephemeralContainers",
+    "image": "app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c005",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c006",
+    "prefix": "",
+    "path": "app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c006",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c007",
+    "prefix": "",
+    "path": "app",
+    "tag": "latest",
+    "position": "initContainers",
+    "image": "app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c007",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c008",
+    "prefix": "",
+    "path": "app",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "image": "app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c008",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c009",
+    "prefix": "",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "containers",
+    "image": "app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c009",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c010",
+    "prefix": "",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "initContainers",
+    "image": "app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c010",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c011",
+    "prefix": "",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "ephemeralContainers",
+    "image": "app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c011",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c012",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "",
+    "position": "containers",
+    "image": "team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c012",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c013",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "",
+    "position": "initContainers",
+    "image": "team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c013",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c014",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "image": "team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c014",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c015",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c015",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c016",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "initContainers",
+    "image": "team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c016",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c017",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "ephemeralContainers",
+    "image": "team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c017",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c018",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c018",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c019",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "initContainers",
+    "image": "team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c019",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c020",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "image": "team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c020",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c021",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "containers",
+    "image": "team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c021",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c022",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "initContainers",
+    "image": "team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c022",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c023",
+    "prefix": "",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "ephemeralContainers",
+    "image": "team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c023",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c024",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "",
+    "position": "containers",
+    "image": "registry.example/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c024",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c025",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "",
+    "position": "initContainers",
+    "image": "registry.example/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c025",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c026",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "image": "registry.example/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c026",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c027",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "registry.example/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c027",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c028",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "stable",
+    "position": "initContainers",
+    "image": "registry.example/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c028",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c029",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "stable",
+    "position": "ephemeralContainers",
+    "image": "registry.example/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c029",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c030",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "registry.example/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c030",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c031",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "latest",
+    "position": "initContainers",
+    "image": "registry.example/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c031",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c032",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "image": "registry.example/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c032",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c033",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "containers",
+    "image": "registry.example/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c033",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c034",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "initContainers",
+    "image": "registry.example/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c034",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c035",
+    "prefix": "registry.example/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "ephemeralContainers",
+    "image": "registry.example/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c035",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c036",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "",
+    "position": "containers",
+    "image": "registry.example/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c036",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c037",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "",
+    "position": "initContainers",
+    "image": "registry.example/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c037",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c038",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "image": "registry.example/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c038",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c039",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "registry.example/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c039",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c040",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "initContainers",
+    "image": "registry.example/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c040",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c041",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "ephemeralContainers",
+    "image": "registry.example/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c041",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c042",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "registry.example/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c042",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c043",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "initContainers",
+    "image": "registry.example/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c043",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c044",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "image": "registry.example/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c044",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c045",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "containers",
+    "image": "registry.example/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c045",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c046",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "initContainers",
+    "image": "registry.example/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c046",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c047",
+    "prefix": "registry.example/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "ephemeralContainers",
+    "image": "registry.example/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c047",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c048",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "",
+    "position": "containers",
+    "image": "registry.example:5000/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c048",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c049",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "",
+    "position": "initContainers",
+    "image": "registry.example:5000/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c049",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c050",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "image": "registry.example:5000/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c050",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c051",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "registry.example:5000/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c051",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c052",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "stable",
+    "position": "initContainers",
+    "image": "registry.example:5000/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c052",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c053",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "stable",
+    "position": "ephemeralContainers",
+    "image": "registry.example:5000/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c053",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c054",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "registry.example:5000/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c054",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c055",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "latest",
+    "position": "initContainers",
+    "image": "registry.example:5000/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c055",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c056",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "image": "registry.example:5000/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c056",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c057",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "containers",
+    "image": "registry.example:5000/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c057",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c058",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "initContainers",
+    "image": "registry.example:5000/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c058",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c059",
+    "prefix": "registry.example:5000/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "ephemeralContainers",
+    "image": "registry.example:5000/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c059",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c060",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "",
+    "position": "containers",
+    "image": "registry.example:5000/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c060",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c061",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "",
+    "position": "initContainers",
+    "image": "registry.example:5000/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c061",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c062",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "image": "registry.example:5000/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c062",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c063",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "registry.example:5000/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c063",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c064",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "initContainers",
+    "image": "registry.example:5000/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c064",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c065",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "ephemeralContainers",
+    "image": "registry.example:5000/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c065",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c066",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "registry.example:5000/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c066",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c067",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "initContainers",
+    "image": "registry.example:5000/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c067",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c068",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "image": "registry.example:5000/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c068",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c069",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "containers",
+    "image": "registry.example:5000/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c069",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c070",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "initContainers",
+    "image": "registry.example:5000/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c070",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c071",
+    "prefix": "registry.example:5000/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "ephemeralContainers",
+    "image": "registry.example:5000/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c071",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "registry.example:5000/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c072",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "",
+    "position": "containers",
+    "image": "[2001:db8::1]:5000/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c072",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c073",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "",
+    "position": "initContainers",
+    "image": "[2001:db8::1]:5000/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c073",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c074",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "image": "[2001:db8::1]:5000/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c074",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c075",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "[2001:db8::1]:5000/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c075",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c076",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "stable",
+    "position": "initContainers",
+    "image": "[2001:db8::1]:5000/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c076",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c077",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "stable",
+    "position": "ephemeralContainers",
+    "image": "[2001:db8::1]:5000/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c077",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c078",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "[2001:db8::1]:5000/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c078",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c079",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "latest",
+    "position": "initContainers",
+    "image": "[2001:db8::1]:5000/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c079",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c080",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "image": "[2001:db8::1]:5000/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c080",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c081",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "containers",
+    "image": "[2001:db8::1]:5000/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c081",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c082",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "initContainers",
+    "image": "[2001:db8::1]:5000/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c082",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c083",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "app",
+    "tag": "LATEST",
+    "position": "ephemeralContainers",
+    "image": "[2001:db8::1]:5000/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c083",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c084",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "",
+    "position": "containers",
+    "image": "[2001:db8::1]:5000/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c084",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c085",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "",
+    "position": "initContainers",
+    "image": "[2001:db8::1]:5000/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c085",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c086",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "image": "[2001:db8::1]:5000/team/app",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c086",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c087",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "containers",
+    "image": "[2001:db8::1]:5000/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c087",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c088",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "initContainers",
+    "image": "[2001:db8::1]:5000/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c088",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c089",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "stable",
+    "position": "ephemeralContainers",
+    "image": "[2001:db8::1]:5000/team/app:stable",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c089",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:stable"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c090",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "containers",
+    "image": "[2001:db8::1]:5000/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c090",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c091",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "initContainers",
+    "image": "[2001:db8::1]:5000/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c091",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c092",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "image": "[2001:db8::1]:5000/team/app:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c092",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c093",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "containers",
+    "image": "[2001:db8::1]:5000/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c093",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c094",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "initContainers",
+    "image": "[2001:db8::1]:5000/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c094",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c095",
+    "prefix": "[2001:db8::1]:5000/",
+    "path": "team/app",
+    "tag": "LATEST",
+    "position": "ephemeralContainers",
+    "image": "[2001:db8::1]:5000/team/app:LATEST",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "c095",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "registry.example/anchor:stable"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8::1]:5000/team/app:LATEST"
+          }
+        ]
+      }
+    }
+  }
+]
