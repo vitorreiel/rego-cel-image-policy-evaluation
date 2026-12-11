@@ -1,0 +1,1634 @@
+[
+  {
+    "id": "h000",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "containers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h000",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h001",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "containers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h001",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h002",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "initContainers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h002",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h003",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "initContainers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h003",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h004",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h004",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h005",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h005",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h006",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "containers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h006",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:latest"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h007",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "containers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h007",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h008",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "initContainers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h008",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:latest"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h009",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "initContainers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h009",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h010",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h010",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:latest"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h011",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h011",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h012",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "containers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h012",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:v2"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h013",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "containers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h013",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h014",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "initContainers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h014",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:v2"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h015",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "initContainers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h015",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h016",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "ephemeralContainers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h016",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:v2"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h017",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "ephemeralContainers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h017",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h018",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "containers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h018",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:RC1"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h019",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "containers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h019",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:RC1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h020",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "initContainers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h020",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:RC1"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h021",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "initContainers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h021",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:RC1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h022",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "ephemeralContainers",
+    "order": 0,
+    "image": "artifact.example:8443/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h022",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:RC1"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h023",
+    "prefix": "artifact.example:8443/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "ephemeralContainers",
+    "order": 1,
+    "image": "artifact.example:8443/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h023",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "artifact.example:8443/nested/services/api:RC1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h024",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "containers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h024",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h025",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "containers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h025",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h026",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "initContainers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h026",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h027",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "initContainers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h027",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h028",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h028",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h029",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "",
+    "position": "ephemeralContainers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h029",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h030",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "containers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h030",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:latest"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h031",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "containers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h031",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h032",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "initContainers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h032",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:latest"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h033",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "initContainers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h033",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h034",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h034",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:latest"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h035",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "latest",
+    "position": "ephemeralContainers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:latest",
+    "expected_violation": true,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h035",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:latest"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h036",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "containers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h036",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:v2"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h037",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "containers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h037",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h038",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "initContainers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h038",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:v2"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h039",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "initContainers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h039",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h040",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "ephemeralContainers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h040",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:v2"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h041",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "v2",
+    "position": "ephemeralContainers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:v2",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h041",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h042",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "containers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h042",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:RC1"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h043",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "containers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h043",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:RC1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h044",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "initContainers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h044",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:RC1"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h045",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "initContainers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h045",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:RC1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h046",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "ephemeralContainers",
+    "order": 0,
+    "image": "[2001:db8:2::4]/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h046",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:RC1"
+          },
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "h047",
+    "prefix": "[2001:db8:2::4]/",
+    "path": "nested/services/api",
+    "tag": "RC1",
+    "position": "ephemeralContainers",
+    "order": 1,
+    "image": "[2001:db8:2::4]/nested/services/api:RC1",
+    "expected_violation": false,
+    "object": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "h047",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "artifact.example/anchor:v2"
+          }
+        ],
+        "ephemeralContainers": [
+          {
+            "name": "peer",
+            "image": "artifact.example/peer:v2"
+          },
+          {
+            "name": "target",
+            "image": "[2001:db8:2::4]/nested/services/api:RC1"
+          }
+        ]
+      }
+    }
+  }
+]
